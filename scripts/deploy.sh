@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs on the VPS on every push to main (via .github/workflows/deploy.yml):
-# updates /opt/jav4free-web to origin/main, builds, and reloads the site with zero
+# updates /opt/javverse-web to origin/main, builds, and reloads the site with zero
 # downtime. Each build is copied to releases/<commit>, so the running site is never
 # touched while building; if the new release fails its health check, the previous one
 # is restored. nginx is then updated to deploy/nginx.conf if it changed.
@@ -17,7 +17,7 @@ healthy() {
   local path status
   for path in / /api/categories/getCategories; do
     status=$(curl -s -o /dev/null -m 15 --retry 5 --retry-delay 2 --retry-all-errors \
-      -w '%{http_code}' "http://127.0.0.1:3000$path" || true)
+      -w '%{http_code}' "http://127.0.0.1:3002$path" || true)
     echo "health check $path: HTTP $status"
     [ "$status" = "200" ] || return 1
   done
@@ -25,17 +25,17 @@ healthy() {
 
 # Puts deploy/nginx.conf in place; a config nginx rejects is undone.
 sync_nginx() {
-  local site=/etc/nginx/sites-available/jav4free backup=""
+  local site=/etc/nginx/sites-available/javverse backup=""
   if ! cmp -s deploy/nginx.conf "$site"; then
     if [ -f "$site" ]; then
-      backup="/root/nginx-jav4free.$(date +%Y%m%d%H%M%S).bak"
+      backup="/root/nginx-javverse.$(date +%Y%m%d%H%M%S).bak"
       cp "$site" "$backup"
     fi
     cp deploy/nginx.conf "$site"
-    ln -sf "$site" /etc/nginx/sites-enabled/jav4free
+    ln -sf "$site" /etc/nginx/sites-enabled/javverse
     if ! nginx -t -q; then
       echo "nginx rejected deploy/nginx.conf"
-      if [ -n "$backup" ]; then cp "$backup" "$site"; else rm -f "$site" /etc/nginx/sites-enabled/jav4free; fi
+      if [ -n "$backup" ]; then cp "$backup" "$site"; else rm -f "$site" /etc/nginx/sites-enabled/javverse; fi
       return 1
     fi
     systemctl reload nginx
@@ -46,7 +46,7 @@ sync_nginx() {
 
 # Through nginx over HTTPS (so the certificate is checked too), the site must answer and the API's own root must not (it returns 200).
 public_ok() {
-  local site api url=https://jav4free.watch local_dns=jav4free.watch:443:127.0.0.1
+  local site api url=https://javverse.watch local_dns=javverse.watch:443:127.0.0.1
   site=$(curl -s -o /dev/null -m 15 -w '%{http_code}' --resolve "$local_dns" "$url/" || true)
   api=$(curl -s -o /dev/null -m 15 -w '%{http_code}' --resolve "$local_dns" "$url/api/" || true)
   echo "via nginx: site HTTP $site (expected 200), API root HTTP $api (expected 404)"
@@ -54,7 +54,7 @@ public_ok() {
 }
 
 main() {
-  cd /opt/jav4free-web
+  cd /opt/javverse-web
 
   echo "== $(date -Is) deploying"
   git fetch --quiet origin main

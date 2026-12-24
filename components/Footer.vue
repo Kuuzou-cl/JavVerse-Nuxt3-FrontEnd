@@ -1,7 +1,7 @@
 <template>
     <footer class="app-footer">
         <div class="app-footer__inner">
-            <p class="app-footer__copy">© {{ year }} Jav4Free · Adults only (18+)</p>
+            <p class="app-footer__copy">© {{ year }} JavVerse · Adults only (18+)</p>
             <nav class="app-footer__nav" aria-label="Legal">
                 <NuxtLink to="/terms">Terms</NuxtLink>
                 <NuxtLink to="/privacy">Privacy</NuxtLink>

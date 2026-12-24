@@ -44,7 +44,7 @@ watch(page, () => window.scrollTo({ top: 0 }));
 
 usePageSeo(() => ({
     title: 'Latest JAV videos',
-    description: `Browse all ${list.value.total} Japanese adult videos on Jav4Free, streaming free: the latest added, by release date or by code.`,
+    description: `Browse all ${list.value.total} Japanese adult videos on JavVerse, streaming free: the latest added, by release date or by code.`,
     path: page.value > 1 ? `/javs?page=${page.value}` : '/javs',
     page: page.value,
     index: sort.value === SORTS[0] && list.value.Javs.length > 0,

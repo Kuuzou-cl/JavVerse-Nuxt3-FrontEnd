@@ -4,11 +4,11 @@ import { fileURLToPath } from 'node:url'
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-13',
   devServer: {
-    port: 3000
+    port: 3002 // not Jav4Free's 3000, to run both
   },
   app: {
     head: {
-      title: 'Jav4Free | Japanese Adult Videos for Free | Streaming Service',
+      title: 'JavVerse | Japanese Adult Videos for Free | Streaming Service',
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
       htmlAttrs: { lang: 'en' },
@@ -18,7 +18,7 @@ export default defineNuxtConfig({
         { name: 'rating', content: 'adult' },
         { key: 'rta', name: 'rating', content: 'RTA-5042-1996-1400-1577-RTA' }
       ],
-      link: [{ rel: 'icon', type: 'image/png', href: '/faviconJ4F.ico' }]
+      link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }]
     },
   },
   runtimeConfig: {
@@ -26,17 +26,17 @@ export default defineNuxtConfig({
     apiInternalUrl: 'http://127.0.0.1:8080',
     // Statistics of visits (server/routes/visit.post.ts): where the server reaches Umami, and the
     // id that scripts/stats-setup.sh gives this site there.
-    statsUrl: 'http://127.0.0.1:3001',
-    statsWebsiteId: '7c0b8f52-3a1e-4d6b-9f27-5e84d1c6a930',
+    statsUrl: 'http://127.0.0.1:3003',
+    statsWebsiteId: 'ab17c6aa-6c60-4bde-a722-8f8c47a4b4cd',
     // Signs the links of server/routes/spot. New in each build, the same for every process of it.
     spotSecret: randomBytes(32).toString('hex'),
     public: {
       // Same-origin path handled by server/routes/api/[...path].ts.
       apiBase: '/api',
       // Address of the site in canonical links and the sitemap.
-      siteUrl: 'https://jav4free.watch',
+      siteUrl: 'https://javverse.watch',
       // Shown in the contact, content removal and privacy pages (NUXT_PUBLIC_CONTACT_EMAIL).
-      contactEmail: 'contact@jav4free.watch',
+      contactEmail: 'contact@javverse.watch',
       // NUXT_PUBLIC_PLACEHOLDER_MEDIA=true swaps every image and video for synthetic,
       // non-explicit placeholders (development and testing only).
       placeholderMedia: false

@@ -1,13 +1,25 @@
-# Jav4Free-Nuxt3-FrontEnd
+# JavVerse-Nuxt3-FrontEnd
 
 Website (Nuxt 4) for the `Jav4Free-NodeJS-API-MySQL` API. Needs Node.js 22 or newer.
+
+It is a copy of `Jav4Free-Nuxt3-FrontEnd` for another domain. Both read the same API, so they share
+the videos and the count of views; the statistics of visits are apart. To bring its later changes
+(conflicts are expected in the brand, the ads and the files of the server):
+
+```bash
+git remote add upstream https://github.com/Kuuzou-cl/Jav4Free-Nuxt3-FrontEnd.git   # once
+git fetch upstream && git merge upstream/main
+```
+
+The ads are off until `utils/adZones.ts` has the ExoClick zones of this domain. Bunny only plays
+the videos in the domains allowed in the settings of its library.
 
 ## Development
 
 ```bash
 npm ci
 cp .env.example .env
-npm run dev            # http://localhost:3000
+npm run dev            # http://localhost:3002
 ```
 
 Pages call the API at `/api`, and the Nuxt server forwards those requests to
@@ -16,17 +28,17 @@ the pages use are forwarded.
 
 ## Deployment (VPS)
 
-The site runs on the same VPS as the API, in `/opt/jav4free-web` (pm2 on port 3000,
+The site runs on the same VPS as the API, in `/opt/javverse-web` (pm2 on port 3002,
 behind nginx). nginx serves only the site.
 
-The site is https://jav4free.watch; HTTP and `www` redirect there, and the server's IP or any
+The site is https://javverse.watch; HTTP and `www` redirect there, and the server's IP or any
 other domain gets no answer. The Let's Encrypt certificate is requested by
 `scripts/server-setup.sh` and renewed by `certbot.timer`.
 
 First-time setup, as root, once the API is installed and the DNS points to the server:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Kuuzou-cl/Jav4Free-Nuxt3-FrontEnd/main/scripts/server-setup.sh -o web-setup.sh
+curl -fsSL https://raw.githubusercontent.com/Kuuzou-cl/JavVerse-Nuxt3-FrontEnd/main/scripts/server-setup.sh -o web-setup.sh
 bash web-setup.sh
 ```
 
@@ -39,9 +51,10 @@ its own. A deploy can also be started by hand from the Actions tab (Run workflow
 
 ### Visit statistics
 
-[Umami](https://umami.is) runs on the VPS (systemd service `umami`, `127.0.0.1:3001`, with its
-own PostgreSQL). Its panel is https://stats.jav4free.watch. `scripts/stats-setup.sh` installs
-it, and installs a newer version when `VERSION` changes in it; deploys do not touch it.
+[Umami](https://umami.is) runs on the VPS (systemd service `umami-javverse`, `127.0.0.1:3003`),
+with its own database, apart from the one of Jav4Free. Its panel is https://stats.javverse.watch.
+`scripts/stats-setup.sh` installs it, and installs a newer version when `VERSION` changes in it;
+deploys do not touch it.
 
 The pages (`plugins/visits.client.ts`) send visits and clicks to `/visit`
 (`server/routes/visit.post.ts`), which hands them to Umami. There is no Umami script or cookie.
@@ -57,8 +70,8 @@ Events, besides the pages:
 What visitors type in the search boxes is never sent (`utils/visitPath.ts`). `npm run dev` sends
 nothing.
 
-A dump of the database is kept in `/var/backups/umami` each day, for 14 days. To restore one:
-`gunzip -c <file> | sudo -u postgres psql umami`, on an empty database.
+A dump of the database is kept in `/var/backups/umami-javverse` each day, for 14 days. To restore one:
+`gunzip -c <file> | sudo -u postgres psql umami_javverse`, on an empty database.
 
 ### The API is internal
 

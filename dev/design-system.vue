@@ -140,7 +140,7 @@
 import { ArrowUpDown, Menu, Play, Search, Volume2, VolumeX } from '@lucide/vue';
 import { fixtureCategories, fixtureIdols, fixtureJavs } from './fixtures';
 
-useHead({ title: 'Design system | Jav4Free', meta: [{ name: 'robots', content: 'noindex' }] });
+useHead({ title: 'Design system | JavVerse', meta: [{ name: 'robots', content: 'noindex' }] });
 
 const demoText = ref('');
 const demoOrder = ref('latest');

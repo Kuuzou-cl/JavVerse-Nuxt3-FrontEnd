@@ -36,7 +36,7 @@ const isNotFound = computed(() => props.error?.statusCode == 404);
 const description = computed(() => props.error?.statusMessage
     || (isNotFound.value ? 'The page you are looking for does not exist.' : 'Please try again in a moment.'));
 
-useHead({ title: () => `${isNotFound.value ? 'Page not found' : 'Error'} | Jav4Free` });
+useHead({ title: () => `${isNotFound.value ? 'Page not found' : 'Error'} | JavVerse` });
 
 const goHome = () => clearError({ redirect: '/' });
 const retry = () => reloadNuxtApp();

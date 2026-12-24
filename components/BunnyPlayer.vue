@@ -51,7 +51,7 @@ const frameUrl = computed(() => {
 onMounted(() => {
     watch([canPlay, () => props.src], async ([can]) => {
         intro.value = 'off';
-        if (can && !ageGate.crawler.value && await usePlayerZoneBlocked()) intro.value = 'on';
+        if (PLAYER_ZONE && can && !ageGate.crawler.value && await usePlayerZoneBlocked()) intro.value = 'on';
     }, { immediate: true });
 });
 

@@ -1,6 +1,6 @@
 <template>
   <div class="page">
-    <h1 class="visually-hidden">Jav4Free</h1>
+    <h1 class="visually-hidden">JavVerse</h1>
 
     <section class="page-section" aria-labelledby="home-newest">
       <UiCarousel v-if="newestJavs.length" id="home-newest" :items="newestJavs" title="Newest JAV" :to="javsPath('release')" link-label="View more">
@@ -18,8 +18,8 @@
       </UiCarousel>
     </section>
 
-    <AdSlot v-if="isMobile" zone="6147212" :width="300" :height="50" />
-    <AdSlot v-if="isDesktop" zone="6147220" :width="728" :height="90" />
+    <AdSlot v-if="isMobile && AD_ZONES.homeTopMobile" :zone="AD_ZONES.homeTopMobile" :width="300" :height="50" />
+    <AdSlot v-if="isDesktop && AD_ZONES.homeTopDesktop" :zone="AD_ZONES.homeTopDesktop" :width="728" :height="90" />
 
     <section v-if="hotCategories.length" class="page-section" aria-labelledby="home-categories">
       <UiSectionHeader id="home-categories" title="Hot categories" to="/categories" link-label="All categories" />
@@ -35,9 +35,9 @@
       <VideoGrid :items="latestHomeJavs" :eager-count="0" :heading-level="3" />
     </section>
 
-    <AdSlot v-if="isMobile" zone="6147214" :width="300" :height="50" />
+    <AdSlot v-if="isMobile && AD_ZONES.homeBottomMobile" :zone="AD_ZONES.homeBottomMobile" :width="300" :height="50" />
     <!-- Only in windows where its 900px fit (see the styles). -->
-    <AdSlot v-if="isDesktop" class="home-ad-wide" zone="6147218" media="(min-width: 992px)" :width="900" :height="250" />
+    <AdSlot v-if="isDesktop && AD_ZONES.homeBottomDesktop" class="home-ad-wide" :zone="AD_ZONES.homeBottomDesktop" media="(min-width: 992px)" :width="900" :height="250" />
 
     <section v-if="randomIdols.length" class="page-section" aria-labelledby="home-idols">
       <UiSectionHeader id="home-idols" title="Hot Idols" to="/av-idol/1" link-label="All idols" />
@@ -83,8 +83,8 @@ if (!getnewestJavs.value && !getJavs.value && !getCategories.value) {
 }
 
 usePageSeo({
-  title: 'Jav4Free | Japanese Adult Videos for Free',
-  description: 'Stream Japanese adult videos free on Jav4Free: new JAV every day, by idol, category or code.',
+  title: 'JavVerse | Japanese Adult Videos for Free',
+  description: 'Stream Japanese adult videos free on JavVerse: new JAV every day, by idol, category or code.',
   path: '/',
 });
 

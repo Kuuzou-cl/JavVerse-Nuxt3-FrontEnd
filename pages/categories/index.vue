@@ -48,7 +48,7 @@ const allCategories = getCategories.value.Response;
 
 usePageSeo({
     title: 'JAV categories',
-    description: `Find Japanese adult videos by category: ${allCategories.length} categories on Jav4Free, streaming free.`,
+    description: `Find Japanese adult videos by category: ${allCategories.length} categories on JavVerse, streaming free.`,
     path: '/categories',
 });
 

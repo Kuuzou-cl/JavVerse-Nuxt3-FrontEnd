@@ -67,7 +67,7 @@ const initials = (javsbyidol.Idol.name || '').split(/\s+/).map((part) => part[0]
 usePageSeo({
     title: `${javsbyidol.Idol.name} JAV videos`,
     description: [
-        `Watch ${videoCount(javsbyidol.total)} of ${javsbyidol.Idol.name} free on Jav4Free.`,
+        `Watch ${videoCount(javsbyidol.total)} of ${javsbyidol.Idol.name} free on JavVerse.`,
         javsbyidol.Categories.length && `Categories: ${javsbyidol.Categories.slice(0, 5).map((category) => category.name).join(', ')}.`,
     ].filter(Boolean).join(' '),
     path: idolPath(javsbyidol.Idol.name, page),

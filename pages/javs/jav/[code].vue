@@ -47,7 +47,7 @@ const idolNames = (javData.idols ?? []).map((idol) => idol.name).filter((name) =
 usePageSeo({
     title: [javData.code, javData.title].filter(Boolean).join(' '),
     description: [
-        `Watch ${javData.code} free on Jav4Free${idolNames.length ? `, with ${idolNames.slice(0, 5).join(', ')}` : ''}.`,
+        `Watch ${javData.code} free on JavVerse${idolNames.length ? `, with ${idolNames.slice(0, 5).join(', ')}` : ''}.`,
         javData.title,
         javData.categories?.length && `Categories: ${javData.categories.slice(0, 5).map((category) => category.name).join(', ')}.`,
     ].filter(Boolean).join(' '),

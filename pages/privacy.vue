@@ -1,6 +1,6 @@
 <template>
     <LegalPage title="Privacy policy" updated="December 23, 2026">
-        <p>Jav4Free has no user accounts and does not ask for your name or email to watch videos. This is the data involved.</p>
+        <p>JavVerse has no user accounts and does not ask for your name or email to watch videos. This is the data involved.</p>
 
         <h2>Data in your browser</h2>
         <p>We set two cookies:</p>
@@ -55,5 +55,5 @@
 
 <script setup>
 definePageMeta({ ageGate: false });
-usePageSeo({ title: 'Privacy policy', description: 'What data Jav4Free uses, which cookies it sets and which other companies take part.', path: '/privacy' });
+usePageSeo({ title: 'Privacy policy', description: 'What data JavVerse uses, which cookies it sets and which other companies take part.', path: '/privacy' });
 </script>

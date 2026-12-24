@@ -91,7 +91,7 @@ const related = [
 
 usePageSeo({
     title: `Results for “${query}”`,
-    description: `Videos, idols and categories that match “${query}” on Jav4Free.`,
+    description: `Videos, idols and categories that match “${query}” on JavVerse.`,
     path: searchPath(query, page),
     index: false,
 });

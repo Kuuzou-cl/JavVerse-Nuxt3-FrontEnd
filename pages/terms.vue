@@ -1,6 +1,6 @@
 <template>
     <LegalPage title="Terms of use" updated="December 19, 2026">
-        <p>These terms apply to everyone who uses Jav4Free (jav4free.watch). If you do not accept them, do not use the site.</p>
+        <p>These terms apply to everyone who uses JavVerse (javverse.watch). If you do not accept them, do not use the site.</p>
 
         <h2>Adults only</h2>
         <p>
@@ -46,5 +46,5 @@
 
 <script setup>
 definePageMeta({ ageGate: false });
-usePageSeo({ title: 'Terms of use', description: 'The terms for using Jav4Free, an adults-only site.', path: '/terms' });
+usePageSeo({ title: 'Terms of use', description: 'The terms for using JavVerse, an adults-only site.', path: '/terms' });
 </script>

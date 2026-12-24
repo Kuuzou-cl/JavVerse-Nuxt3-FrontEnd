@@ -1,6 +1,6 @@
 <template>
-    <NuxtLink to="/" class="app-logo" aria-label="Jav4Free home">
-        <span aria-hidden="true">Jav<span class="app-logo__accent">4</span>Free</span>
+    <NuxtLink to="/" class="app-logo" aria-label="JavVerse home">
+        <span aria-hidden="true">Jav<span class="app-logo__accent">Verse</span></span>
     </NuxtLink>
 </template>
 

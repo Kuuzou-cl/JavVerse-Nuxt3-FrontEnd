@@ -1,5 +1,5 @@
 // =============================================================================
-// Design tokens — Midnight Purple
+// Design tokens — Midnight Blue
 // Single source of truth: these Sass values feed Bootstrap's variables
 // (_bootstrap-theme.scss) and are emitted as CSS custom properties (:root),
 // which is what components use. See docs/DESIGN_SYSTEM.md.
@@ -12,11 +12,11 @@ $color-surface-elevated: #22222E;
 $color-border: #292936;          // decorative only (1.35:1)
 $color-border-strong: #6B6B78;   // form controls: 3.7:1 on bg, 3.4:1 on surface (WCAG 1.4.11)
 
-$color-primary: #8B5CF6;         // fills only; as text it is 4.2:1 on surface
-$color-primary-hover: #A78BFA;   // hover lightens so dark text keeps AA (7.3:1)
-$color-primary-strong: #7C3AED;  // non-text accents only (indicators); dark text fails on it
-$color-primary-light: #A78BFA;   // links, accent text, focus ring (6.6–7.1:1)
-$color-on-primary: #09090B;      // 4.7:1 on primary, 7.3:1 on primary-hover
+$color-primary: #0EA5E9;         // fills; as text it is 6.5:1 on surface
+$color-primary-hover: #38BDF8;   // hover lightens so dark text keeps AA (9.3:1)
+$color-primary-strong: #0284C7;  // non-text accents (indicators); 4.9:1 with dark text
+$color-primary-light: #38BDF8;   // links, accent text, focus ring (7.3–9.1:1)
+$color-on-primary: #09090B;      // 7.2:1 on primary, 9.3:1 on primary-hover
 
 $color-text: #F4F4F5;
 $color-text-secondary: #A1A1AA;

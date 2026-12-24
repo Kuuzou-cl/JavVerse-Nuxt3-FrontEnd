@@ -1,4 +1,4 @@
-# Sistema de diseño de Jav4Free
+# Sistema de diseño de JavVerse
 
 Guía para quien modifique la interfaz: dónde están los tokens, qué componentes existen, cómo se construye una página nueva y qué reglas de accesibilidad hay que mantener.
 
@@ -21,7 +21,7 @@ Regla: los estilos de un componente van en su `<style scoped>` y usan `var(--…
 
 ## 2. Tokens
 
-### Color (paleta Midnight Purple)
+### Color (paleta Midnight Blue)
 
 | Token | Valor | Uso |
 | --- | --- | --- |
@@ -31,10 +31,10 @@ Regla: los estilos de un componente van en su `<style scoped>` y usan `var(--…
 | `--color-surface-hover` / `--color-surface-elevated-hover` | mezcla / `#2C2C3A` | Hover de superficies |
 | `--color-border` | `#292936` | Separadores y bordes decorativos |
 | `--color-border-strong` | `#6B6B78` | Bordes de controles (inputs, selects, checkboxes) |
-| `--color-primary` | `#8B5CF6` | Fondo de acciones principales, estado activo |
-| `--color-primary-hover` | `#A78BFA` | Hover de botones primarios (aclara, ver §3) |
-| `--color-primary-strong` | `#7C3AED` | Reservado; **no usar con texto encima** |
-| `--color-primary-light` | `#A78BFA` | Texto y iconos de acento, anillo de foco |
+| `--color-primary` | `#0EA5E9` | Fondo de acciones principales, estado activo |
+| `--color-primary-hover` | `#38BDF8` | Hover de botones primarios (aclara, ver §3) |
+| `--color-primary-strong` | `#0284C7` | Reservado; **no usar con texto encima** |
+| `--color-primary-light` | `#38BDF8` | Texto y iconos de acento, anillo de foco |
 | `--color-primary-subtle` | primario al 16 % | Fondo de elementos activos (chips) |
 | `--color-on-primary` | `#09090B` | Texto sobre primario y sobre rojo |
 | `--color-text` | `#F4F4F5` | Texto principal |
@@ -81,11 +81,11 @@ Medidas sobre los colores reales:
 
 | Combinación | Ratio | Decisión |
 | --- | --- | --- |
-| `#09090B` sobre `#8B5CF6` (botón primario) | 4.7 | ✅ Texto oscuro en el botón primario. |
-| `#09090B` sobre `#7C3AED` | 3.49 | ❌ Por eso el hover **aclara** a `#A78BFA` (7.31) en lugar de oscurecer. |
-| `#8B5CF6` como texto sobre `#16161F` | 4.24 | ❌ El texto de acento usa `--color-primary-light` (`#A78BFA`). |
+| `#09090B` sobre `#0EA5E9` (botón primario) | 7.18 | ✅ Texto oscuro en el botón primario. |
+| `#09090B` sobre `#0284C7` | 4.86 | ✅ Justo: por eso el hover **aclara** a `#38BDF8` (9.29) en lugar de oscurecer. |
+| `#0EA5E9` como texto sobre `#16161F` | 6.48 | ✅ Aun así, el texto de acento usa `--color-primary-light` (`#38BDF8`). |
 | `#A1A1AA` sobre `#0D0D12` / `#16161F` | 7.56 / 7.01 | ✅ Texto secundario. |
-| `#A78BFA` sobre `#16161F` (texto de acento) | 6.6 | ✅ |
+| `#38BDF8` sobre `#16161F` (texto de acento) | 8.39 | ✅ |
 | `#292936` sobre `#0D0D12` | 1.35 | ❌ Demasiado bajo para controles: los inputs usan `--color-border-strong` (3.7 sobre el fondo, 3.4 sobre la superficie). |
 | `#09090B` sobre `#EF4444` (peligro) | 5.29 | ✅ Hover `#F87171`: 7.19. |
 

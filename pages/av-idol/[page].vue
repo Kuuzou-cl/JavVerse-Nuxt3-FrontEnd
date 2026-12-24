@@ -69,7 +69,7 @@ const subtitle = computed(() => {
 
 usePageSeo(() => ({
     title: 'AV idols and JAV actresses',
-    description: 'Find your favourite Japanese AV idol and watch all her videos free on Jav4Free.',
+    description: 'Find your favourite Japanese AV idol and watch all her videos free on JavVerse.',
     path: idolsPath(page),
     page,
     index: sort.value === SORTS[0].value && !search.value && idolsbypage.value.Idols.length > 0,

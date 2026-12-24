@@ -71,7 +71,7 @@ const subtitle = computed(() => [
 
 usePageSeo(() => ({
     title: `${name} JAV videos`,
-    description: `Watch ${videoCount(getJavs.value.total)} in the ${name} category: Japanese adult videos streaming free on Jav4Free.`,
+    description: `Watch ${videoCount(getJavs.value.total)} in the ${name} category: Japanese adult videos streaming free on JavVerse.`,
     path: categoryPath(name, page),
     page,
     // Orders and filters repeat the videos of the page without them.

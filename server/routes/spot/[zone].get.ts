@@ -3,10 +3,11 @@
 // this site too (image.get.ts and go.get.ts).
 // https://docs.exoclick.com/publishers/adblock/neverblock.md#neverblock-api
 // Paths avoid words like "ad" or "banner", which ad blockers look for.
+import { AD_ZONES } from '../../../utils/adZones';
+
 const API = 'https://syndication-adblock.exoclick.com/ads-multi.php';
 
-// The zones used in the pages: a new one must be added here to be served this way.
-const ZONES = new Set(['6147212', '6147214', '6147218', '6147220']);
+const ZONES = new Set(Object.values(AD_ZONES).filter(Boolean));
 
 interface Zone {
   data?: { image?: string, url?: string };

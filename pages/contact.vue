@@ -11,5 +11,5 @@
 
 <script setup>
 definePageMeta({ ageGate: false });
-usePageSeo({ title: 'Contact', description: 'How to contact Jav4Free.', path: '/contact' });
+usePageSeo({ title: 'Contact', description: 'How to contact JavVerse.', path: '/contact' });
 </script>

@@ -2,10 +2,12 @@
 // it (components/VideoIntro.vue). ExoClick changes the domain every 3 days and keeps the old one
 // 3 more, so asking once a day is enough.
 // https://docs.exoclick.com/docs/adblock-dynamic-domains-api
+import { PLAYER_ZONE } from '../../../utils/adZones';
+
 const DOMAINS_API = 'https://ads.exoclick.com/adblock-domains.php';
 // In-stream zone, the same as in the player settings of the Bunny library. `idz` and not
 // `idzone`: ad blockers look for the second one.
-const PATH = '/v1/vast.php?idz=6143386';
+const PATH = `/v1/vast.php?idz=${PLAYER_ZONE}`;
 const ONE_DAY = 24 * 60 * 60 * 1000;
 const ONE_MINUTE = 60 * 1000;
 
@@ -28,7 +30,7 @@ async function refresh() {
 
 export default defineEventHandler(async (event) => {
   // Like the rest of the ads, only after the age notice.
-  if (getCookie(event, 'adult') !== '1') {
+  if (!PLAYER_ZONE || getCookie(event, 'adult') !== '1') {
     throw createError({ statusCode: 404, statusMessage: 'Not Found' });
   }
   setHeader(event, 'Cache-Control', 'no-store');

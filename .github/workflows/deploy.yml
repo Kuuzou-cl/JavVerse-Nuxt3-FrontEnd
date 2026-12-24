@@ -2,7 +2,7 @@
 # variables > Actions):
 #   VPS_HOST         server IP
 #   VPS_SSH_KEY      private key whose public key is in the server's authorized_keys,
-#                    restricted to: command="bash /opt/jav4free-web/scripts/deploy.sh"
+#                    restricted to: command="bash /opt/javverse-web/scripts/deploy.sh"
 #   VPS_KNOWN_HOSTS  output of: ssh-keyscan -t ed25519 <server IP>
 name: Deploy
 

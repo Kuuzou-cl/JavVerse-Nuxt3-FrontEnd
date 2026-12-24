@@ -8,7 +8,7 @@ interface PageSeo {
     index?: boolean;              // false: keep the page out of search engines
 }
 
-const SITE = 'Jav4Free';
+const SITE = 'JavVerse';
 
 /** Title, description and canonical address of a page, for search engines and shared links. */
 export function usePageSeo(seo: MaybeRefOrGetter<PageSeo>) {

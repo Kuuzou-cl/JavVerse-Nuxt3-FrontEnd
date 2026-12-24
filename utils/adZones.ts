@@ -1,0 +1,11 @@
+// ExoClick zones of this site. Empty: that ad is off and leaves no space in the page. They must be
+// zones of javverse.watch, not those of Jav4Free.
+export const AD_ZONES = {
+    homeTopMobile: '',     // 300x50
+    homeTopDesktop: '',    // 728x90
+    homeBottomMobile: '',  // 300x50
+    homeBottomDesktop: '', // 900x250
+};
+
+// In-stream zone shown before a video when an ad blocker stops Bunny's player from showing its own.
+export const PLAYER_ZONE = '';

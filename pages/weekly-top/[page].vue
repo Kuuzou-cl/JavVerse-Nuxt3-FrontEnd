@@ -49,7 +49,7 @@ const javbypage = getJavs.value.Response;
 
 usePageSeo({
     title: 'Weekly top: most watched JAV',
-    description: 'The most watched Japanese adult videos on Jav4Free in the last 7 days, streaming free.',
+    description: 'The most watched Japanese adult videos on JavVerse in the last 7 days, streaming free.',
     path: `/weekly-top/${page}`,
     page,
     index: javbypage.Javs.length > 0,
