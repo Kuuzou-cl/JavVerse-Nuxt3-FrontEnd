@@ -21,7 +21,7 @@
     <AdSlot v-if="isMobile && AD_ZONES.homeTopMobile" :zone="AD_ZONES.homeTopMobile" :width="300" :height="50" />
     <AdSlot v-if="isDesktop && AD_ZONES.homeTopDesktop" :zone="AD_ZONES.homeTopDesktop" :width="728" :height="90" />
 
-    <section v-if="hotCategories.length" class="page-section" aria-labelledby="home-categories">
+    <section v-if="hotCategories.length" class="page-section home-categories" aria-labelledby="home-categories">
       <UiSectionHeader id="home-categories" title="Hot categories" to="/categories" link-label="All categories" />
       <ul class="chip-list">
         <li v-for="category in hotCategories" :key="category.id">
@@ -63,9 +63,11 @@ const NEWEST_TOTAL = 8;
 // 15 fill three rows of 5 columns; with fewer columns only 12 show (see the styles).
 const LATEST_TOTAL = 15;
 const CONTINUE_TOTAL = 10;
+// "Hot categories": as many as fit in one row; narrower windows show fewer (see the styles).
+const HOT_CATEGORIES_TOTAL = 16;
 
 const { data: getnewestJavs } = await useFetch(api + '/javs/getlatest?limit=' + NEWEST_TOTAL);
-const { data: getCategories } = await useFetch(api + '/categories/getHotCategories?limit=' + 6);
+const { data: getCategories } = await useFetch(api + '/categories/getHotCategories?limit=' + HOT_CATEGORIES_TOTAL);
 const { data: getJavs } = await useFetch(api + '/javs/getlatest?limit=' + LATEST_TOTAL + '&order=id');
 const { data: getIdols } = await useFetch(api + '/idols/getrandombylimit?limit=' + 8);
 
@@ -102,8 +104,40 @@ let randomIdols = getIdols.value?.Response ?? [];
   }
 }
 
+.home-categories,
 .home-latest {
   container-type: inline-size;
+}
+
+// "Hot categories" in one row: each chip takes about 92px with its gap. Phones show 6, in two rows.
+@container (max-width: 1519.98px) {
+  .home-categories .chip-list > :nth-child(n + 15) {
+    display: none;
+  }
+}
+
+@container (max-width: 1329.98px) {
+  .home-categories .chip-list > :nth-child(n + 13) {
+    display: none;
+  }
+}
+
+@container (max-width: 1159.98px) {
+  .home-categories .chip-list > :nth-child(n + 11) {
+    display: none;
+  }
+}
+
+@container (max-width: 939.98px) {
+  .home-categories .chip-list > :nth-child(n + 9) {
+    display: none;
+  }
+}
+
+@container (max-width: 739.98px) {
+  .home-categories .chip-list > :nth-child(n + 7) {
+    display: none;
+  }
 }
 
 // .media-grid has 5 columns from this width (5 cards of 260px and 4 gaps of 16px). With 1 to 4
