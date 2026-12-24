@@ -49,7 +49,7 @@ defineProps({
     overflow: hidden;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
-    background: var(--color-surface);
+    background: var(--color-surface-elevated);
     transition: border-color var(--duration-fast) var(--ease);
 
     &:hover {

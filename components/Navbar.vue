@@ -151,8 +151,8 @@ watch(() => route.fullPath, closePanels);
     }
 
     &.is-active {
-        color: var(--color-text);
-        background: var(--color-surface-elevated);
+        color: var(--color-primary-light);
+        background: var(--color-primary-subtle);
     }
 }
 
@@ -194,10 +194,14 @@ watch(() => route.fullPath, closePanels);
     font-size: var(--font-size-md);
     font-weight: var(--font-weight-medium);
 
-    &:hover,
-    &.is-active {
+    &:hover {
         background: var(--color-surface-elevated);
         color: var(--color-text);
+    }
+
+    &.is-active {
+        background: var(--color-primary-subtle);
+        color: var(--color-primary-light);
     }
 }
 

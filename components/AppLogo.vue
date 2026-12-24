@@ -21,6 +21,8 @@
 }
 
 .app-logo__accent {
-    color: var(--color-primary-light);
+    background: var(--gradient-brand);
+    background-clip: text;
+    color: transparent;
 }
 </style>

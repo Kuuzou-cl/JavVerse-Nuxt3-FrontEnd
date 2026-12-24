@@ -88,7 +88,7 @@ const visibleCategories = computed(() => {
     padding: 0 var(--space-4);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-button);
-    background: var(--color-surface);
+    background: var(--color-surface-elevated);
     color: var(--color-text);
     font-weight: var(--font-weight-medium);
     transition:
@@ -103,7 +103,7 @@ const visibleCategories = computed(() => {
 
     &:hover {
         border-color: var(--color-border-strong);
-        background: var(--color-surface-elevated);
+        background: var(--color-surface-elevated-hover);
         color: var(--color-text);
 
         .category-tile__count {

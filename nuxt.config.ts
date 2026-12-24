@@ -13,7 +13,7 @@ export default defineNuxtConfig({
       viewport: 'width=device-width, initial-scale=1',
       htmlAttrs: { lang: 'en' },
       meta: [
-        { name: 'theme-color', content: '#0D0D12' },
+        { name: 'theme-color', content: '#121016' },
         // Adult site, for search engines and parental controls (RTA label, rtalabel.org).
         { name: 'rating', content: 'adult' },
         { key: 'rta', name: 'rating', content: 'RTA-5042-1996-1400-1577-RTA' }

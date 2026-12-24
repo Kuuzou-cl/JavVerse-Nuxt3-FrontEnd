@@ -37,7 +37,7 @@ useHead({ htmlAttrs: { style: 'overflow: hidden' } });
     display: flex;
     padding: var(--space-4);
     overflow-y: auto;
-    background: var(--color-bg);
+    background: var(--gradient-surface);
 
     &:focus {
         outline: none;

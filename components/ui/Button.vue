@@ -97,7 +97,7 @@ const linkAttrs = computed(() => {
 
     &:hover {
         background: var(--color-primary-hover);
-        color: var(--color-on-primary);
+        color: var(--color-on-primary-hover);
     }
 }
 

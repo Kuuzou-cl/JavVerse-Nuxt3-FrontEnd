@@ -1,26 +1,26 @@
 // =============================================================================
-// Design tokens — Midnight Blue
+// Design tokens — Pink Plum
 // Single source of truth: these Sass values feed Bootstrap's variables
 // (_bootstrap-theme.scss) and are emitted as CSS custom properties (:root),
 // which is what components use. See docs/DESIGN_SYSTEM.md.
 // =============================================================================
 
 // Color
-$color-bg: #0D0D12;
-$color-surface: #16161F;
-$color-surface-elevated: #22222E;
-$color-border: #292936;          // decorative only (1.35:1)
-$color-border-strong: #6B6B78;   // form controls: 3.7:1 on bg, 3.4:1 on surface (WCAG 1.4.11)
+$color-bg: #121016;
+$color-surface: #1E1924;
+$color-surface-elevated: #2D2435; // cards, modals, secondary buttons
+$color-border: #3D3047;          // decorative only (1.5:1)
+$color-border-strong: #786B82;   // form controls: 3.8:1 on bg, 3.5:1 on surface (WCAG 1.4.11)
 
-$color-primary: #0EA5E9;         // fills; as text it is 6.5:1 on surface
-$color-primary-hover: #38BDF8;   // hover lightens so dark text keeps AA (9.3:1)
-$color-primary-strong: #0284C7;  // non-text accents (indicators); 4.9:1 with dark text
-$color-primary-light: #38BDF8;   // links, accent text, focus ring (7.3–9.1:1)
-$color-on-primary: #09090B;      // 7.2:1 on primary, 9.3:1 on primary-hover
+$color-primary: #EC4899;         // fills only; as text it is 4.2:1 on a card
+$color-primary-hover: #DB2777;
+$color-primary-light: #F9A8D4;   // links, accent text, focus ring (8.2:1 or more)
+$color-on-primary: #121016;      // 5.4:1 on primary (white: 3.5:1)
+$color-on-primary-hover: #FFFFFF; // 4.6:1 on primary-hover (dark: 4.1:1)
 
-$color-text: #F4F4F5;
-$color-text-secondary: #A1A1AA;
-$color-text-disabled: #71717A;
+$color-text: #FDF2F8;
+$color-text-secondary: #A99BAE;  // 5.6:1 or more
+$color-text-disabled: #786B82;
 
 $color-success: #22C55E;
 $color-warning: #F59E0B;
@@ -44,18 +44,22 @@ $radius-modal: 12px;
     --color-surface: #{$color-surface};
     --color-surface-elevated: #{$color-surface-elevated};
     --color-surface-hover: #{mix($color-surface-elevated, $color-surface, 50%)};
-    --color-surface-elevated-hover: #2C2C3A;
+    --color-surface-elevated-hover: #{$color-border};
     --color-border: #{$color-border};
     --color-border-strong: #{$color-border-strong};
-    --color-overlay: rgb(9 9 11 / 72%);
-    --color-scrim: rgb(9 9 11 / 80%);
+    --color-overlay: rgb(18 16 22 / 72%);
+    --color-scrim: rgb(18 16 22 / 80%);
 
     --color-primary: #{$color-primary};
     --color-primary-hover: #{$color-primary-hover};
-    --color-primary-strong: #{$color-primary-strong};
     --color-primary-light: #{$color-primary-light};
     --color-primary-subtle: #{rgba($color-primary, 0.16)};
     --color-on-primary: #{$color-on-primary};
+    --color-on-primary-hover: #{$color-on-primary-hover};
+
+    // Gradients (used sparingly: logo, loading bar and age notice)
+    --gradient-brand: linear-gradient(135deg, #{$color-primary}, #{$color-primary-light});
+    --gradient-surface: linear-gradient(135deg, #{$color-bg}, #{$color-surface-elevated});
 
     --color-text: #{$color-text};
     --color-text-secondary: #{$color-text-secondary};
@@ -64,7 +68,7 @@ $radius-modal: 12px;
     --color-success: #{$color-success};
     --color-warning: #{$color-warning};
     --color-error: #{$color-error};
-    --color-error-hover: #F87171;   // lightens like primary: dark text 7.2:1
+    --color-error-hover: #F87171;   // lightens: dark text 6.8:1
     --color-success-subtle: #{rgba($color-success, 0.14)};
     --color-warning-subtle: #{rgba($color-warning, 0.14)};
     --color-error-subtle: #{rgba($color-error, 0.14)};

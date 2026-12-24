@@ -146,7 +146,7 @@ const demoText = ref('');
 const demoOrder = ref('latest');
 const colors = [
     'bg', 'surface', 'surface-elevated', 'border', 'border-strong',
-    'primary', 'primary-hover', 'primary-strong', 'primary-light', 'on-primary',
+    'primary', 'primary-hover', 'primary-light', 'on-primary', 'on-primary-hover',
     'text', 'text-secondary', 'text-disabled', 'success', 'warning', 'error',
 ];
 </script>

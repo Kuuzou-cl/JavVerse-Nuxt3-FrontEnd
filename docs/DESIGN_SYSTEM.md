@@ -21,25 +21,26 @@ Regla: los estilos de un componente van en su `<style scoped>` y usan `var(--…
 
 ## 2. Tokens
 
-### Color (paleta Midnight Blue)
+### Color (paleta Pink Plum)
 
 | Token | Valor | Uso |
 | --- | --- | --- |
-| `--color-bg` | `#0D0D12` | Fondo de la página |
-| `--color-surface` | `#16161F` | Tarjetas, inputs, menú móvil |
-| `--color-surface-elevated` | `#22222E` | Modales, botón secundario, hover de navegación |
-| `--color-surface-hover` / `--color-surface-elevated-hover` | mezcla / `#2C2C3A` | Hover de superficies |
-| `--color-border` | `#292936` | Separadores y bordes decorativos |
-| `--color-border-strong` | `#6B6B78` | Bordes de controles (inputs, selects, checkboxes) |
-| `--color-primary` | `#0EA5E9` | Fondo de acciones principales, estado activo |
-| `--color-primary-hover` | `#38BDF8` | Hover de botones primarios (aclara, ver §3) |
-| `--color-primary-strong` | `#0284C7` | Reservado; **no usar con texto encima** |
-| `--color-primary-light` | `#38BDF8` | Texto y iconos de acento, anillo de foco |
+| `--color-bg` | `#121016` | Fondo de la página |
+| `--color-surface` | `#1E1924` | Inputs, chips, modales, menú móvil |
+| `--color-surface-elevated` | `#2D2435` | Tarjetas, botón secundario, hover de navegación |
+| `--color-surface-hover` / `--color-surface-elevated-hover` | mezcla / `#3D3047` | Hover de superficies |
+| `--color-border` | `#3D3047` | Separadores y bordes decorativos |
+| `--color-border-strong` | `#786B82` | Bordes de controles (inputs, selects, checkboxes) |
+| `--color-primary` | `#EC4899` | Fondo de acciones principales, estado activo |
+| `--color-primary-hover` | `#DB2777` | Hover de botones primarios, con `--color-on-primary-hover` (ver §3) |
+| `--gradient-brand` | `#EC4899` → `#F9A8D4` | Solo logo y barra de carga |
+| `--gradient-surface` | `#121016` → `#2D2435` | Solo aviso de edad |
+| `--color-primary-light` | `#F9A8D4` | Color secundario: texto e iconos de acento, anillo de foco |
 | `--color-primary-subtle` | primario al 16 % | Fondo de elementos activos (chips) |
-| `--color-on-primary` | `#09090B` | Texto sobre primario y sobre rojo |
-| `--color-text` | `#F4F4F5` | Texto principal |
-| `--color-text-secondary` | `#A1A1AA` | Texto secundario, metadatos |
-| `--color-text-disabled` | `#71717A` | Deshabilitado y etiquetas decorativas ("Ad") |
+| `--color-on-primary` / `--color-on-primary-hover` | `#121016` / `#FFFFFF` | Texto sobre primario y sobre rojo / sobre el hover del primario |
+| `--color-text` | `#FDF2F8` | Texto principal |
+| `--color-text-secondary` | `#A99BAE` | Texto secundario, metadatos |
+| `--color-text-disabled` | `#786B82` | Deshabilitado, placeholders y etiquetas decorativas ("Ad") |
 | `--color-success` / `warning` / `error` | `#22C55E` / `#F59E0B` / `#EF4444` | Estados; cada uno con su variante `*-subtle` para fondos |
 | `--color-error-hover` | `#F87171` | Hover del botón de peligro |
 | `--color-overlay` / `--color-scrim` | negro al 72 % / 80 % | Badges sobre imágenes / botones sobre imágenes |
@@ -81,15 +82,15 @@ Medidas sobre los colores reales:
 
 | Combinación | Ratio | Decisión |
 | --- | --- | --- |
-| `#09090B` sobre `#0EA5E9` (botón primario) | 7.18 | ✅ Texto oscuro en el botón primario. |
-| `#09090B` sobre `#0284C7` | 4.86 | ✅ Justo: por eso el hover **aclara** a `#38BDF8` (9.29) en lugar de oscurecer. |
-| `#0EA5E9` como texto sobre `#16161F` | 6.48 | ✅ Aun así, el texto de acento usa `--color-primary-light` (`#38BDF8`). |
-| `#A1A1AA` sobre `#0D0D12` / `#16161F` | 7.56 / 7.01 | ✅ Texto secundario. |
-| `#38BDF8` sobre `#16161F` (texto de acento) | 8.39 | ✅ |
-| `#292936` sobre `#0D0D12` | 1.35 | ❌ Demasiado bajo para controles: los inputs usan `--color-border-strong` (3.7 sobre el fondo, 3.4 sobre la superficie). |
-| `#09090B` sobre `#EF4444` (peligro) | 5.29 | ✅ Hover `#F87171`: 7.19. |
+| `#121016` sobre `#EC4899` (botón primario) | 5.36 | ✅ Texto oscuro; en blanco sería 3.53. |
+| `#FFFFFF` sobre `#DB2777` (hover del primario) | 4.60 | ✅ El texto pasa a blanco; en oscuro sería 4.11. |
+| `#EC4899` como texto sobre `#2D2435` | 4.21 | ❌ El texto de acento usa `--color-primary-light` (`#F9A8D4`). |
+| `#F9A8D4` sobre `#1E1924` / `#2D2435` (texto de acento) | 9.49 / 8.18 | ✅ |
+| `#A99BAE` sobre `#121016` / `#2D2435` | 7.19 / 5.64 | ✅ Texto secundario. |
+| `#3D3047` sobre `#121016` | 1.54 | ❌ Demasiado bajo para controles: los inputs usan `--color-border-strong` (3.8 sobre el fondo, 3.5 sobre la superficie). |
+| `#121016` sobre `#EF4444` (peligro) | 5.02 | ✅ Hover `#F87171`: 6.8. |
 
-`--color-text-disabled` (`#71717A`) solo se usa en elementos deshabilitados o decorativos, que WCAG excluye del requisito de contraste.
+`--color-text-disabled` (`#786B82`) solo se usa en elementos deshabilitados o decorativos, que WCAG excluye del requisito de contraste.
 
 ## 4. Componentes
 
