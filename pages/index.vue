@@ -21,6 +21,12 @@
     <AdSlot v-if="isMobile && AD_ZONES.homeTopMobile" :zone="AD_ZONES.homeTopMobile" :width="300" :height="50" />
     <AdSlot v-if="isDesktop && AD_ZONES.homeTopDesktop" :zone="AD_ZONES.homeTopDesktop" :width="728" :height="90" />
 
+    <section v-if="recommendedJavs.length" class="page-section" aria-labelledby="home-recommended">
+      <UiCarousel id="home-recommended" :items="recommendedJavs" title="Recommended for you" compact>
+        <template #default="{ item }"><CardScene :data="item" /></template>
+      </UiCarousel>
+    </section>
+
     <section v-if="hotCategories.length" class="page-section home-categories" aria-labelledby="home-categories">
       <UiSectionHeader id="home-categories" title="Hot categories" to="/categories" link-label="All categories" />
       <ul class="chip-list">
@@ -63,6 +69,8 @@ const NEWEST_TOTAL = 8;
 // 15 fill three rows of 5 columns; with fewer columns only 12 show (see the styles).
 const LATEST_TOTAL = 15;
 const CONTINUE_TOTAL = 10;
+// "Recommended for you": what the widest window shows in its one row.
+const RECOMMENDED_TOTAL = 5;
 // "Hot categories": as many as fit in one row; narrower windows show fewer (see the styles).
 const HOT_CATEGORIES_TOTAL = 16;
 
@@ -79,6 +87,14 @@ const { data: getHistory } = await useFetch(api + '/javs/historyJav', {
   immediate: historyIds.length > 0,
 });
 const continueWatching = getHistory.value?.Response?.Javs?.slice(0, CONTINUE_TOTAL) ?? [];
+
+// By what was watched on this device; without history there is nothing to go by.
+const { data: getRecommended } = await useFetch(api + '/javs/getrecommended', {
+  method: 'POST',
+  body: { history: historyIds, limit: RECOMMENDED_TOTAL },
+  immediate: historyIds.length > 0,
+});
+const recommendedJavs = getRecommended.value?.Response ?? [];
 
 if (!getnewestJavs.value && !getJavs.value && !getCategories.value) {
   throw loadFailedError();
