@@ -1,9 +1,9 @@
 // ExoClick zones of this site. Empty: that ad is off and leaves no space in the page. They must be
 // zones of javverse.watch, not those of Jav4Free.
 export const AD_ZONES = {
-    homeTopMobile: '',     // 300x50
+    homeTopMobile: '6151698', // 300x50
     homeTopDesktop: '',    // 728x90
-    homeBottomMobile: '',  // 300x50
+    homeBottomMobile: '6151700', // 300x50
     homeBottomDesktop: '', // 900x250
 };
 
