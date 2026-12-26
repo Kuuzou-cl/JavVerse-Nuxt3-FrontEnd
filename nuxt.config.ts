@@ -16,7 +16,9 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#121016' },
         // Adult site, for search engines and parental controls (RTA label, rtalabel.org).
         { name: 'rating', content: 'adult' },
-        { key: 'rta', name: 'rating', content: 'RTA-5042-1996-1400-1577-RTA' }
+        { key: 'rta', name: 'rating', content: 'RTA-5042-1996-1400-1577-RTA' },
+        // Proves to ExoClick that the domain is ours.
+        { name: '6a97888e-site-verification', content: '0447f0e77739fcf02096ed24495cca70' }
       ],
       link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }]
     },
