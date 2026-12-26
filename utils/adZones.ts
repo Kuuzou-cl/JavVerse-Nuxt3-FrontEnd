@@ -2,9 +2,9 @@
 // zones of javverse.watch, not those of Jav4Free.
 export const AD_ZONES = {
     homeTopMobile: '6151698', // 300x50
-    homeTopDesktop: '',    // 728x90
+    homeTopDesktop: '6151708', // 728x90
     homeBottomMobile: '6151700', // 300x50
-    homeBottomDesktop: '', // 900x250
+    homeBottomDesktop: '6151704', // 900x250
 };
 
 // In-stream zone shown before a video when an ad blocker stops Bunny's player from showing its own.

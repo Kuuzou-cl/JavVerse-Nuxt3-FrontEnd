@@ -11,7 +11,7 @@ git remote add upstream https://github.com/Kuuzou-cl/Jav4Free-Nuxt3-FrontEnd.git
 git fetch upstream && git merge upstream/main
 ```
 
-The ads are off until `utils/adZones.ts` has the ExoClick zones of this domain. Bunny only plays
+The ExoClick zones of this domain are in `utils/adZones.ts`; an empty one is off. Bunny only plays
 the videos in the domains allowed in the settings of its library.
 
 ## Development
