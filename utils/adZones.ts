@@ -8,4 +8,4 @@ export const AD_ZONES = {
 };
 
 // In-stream zone shown before a video when an ad blocker stops Bunny's player from showing its own.
-export const PLAYER_ZONE = '';
+export const PLAYER_ZONE = '6151712';
