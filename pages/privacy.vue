@@ -30,7 +30,8 @@
         <h2>Data on our server</h2>
         <ul>
             <li>
-                Access logs: IP address, date, address of the page (which includes what you search for), the page you came from and browser.
+                Access logs: IP address, date, address of the page (which includes what you search for, and what you type in the search box, sent as you type to
+                suggest results), the page you came from and browser.
                 They are used to keep the site working and safe, and are deleted after about 14 days.
             </li>
             <li>Number of times each video is opened, with the date. It is not linked to you or to your IP address.</li>
