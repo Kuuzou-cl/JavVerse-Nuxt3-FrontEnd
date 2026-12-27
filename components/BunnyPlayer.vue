@@ -3,6 +3,7 @@
         <VideoIntro v-if="canPlay && intro === 'on'" :key="src" :poster="poster" @done="intro = 'done'" />
         <iframe
             v-else-if="canPlay"
+            :key="frameUrl"
             ref="frame"
             class="bunny-player__frame"
             :src="frameUrl"
@@ -31,7 +32,9 @@ const props = defineProps({
     src: { type: String, default: '' },     // value of the `video` column
     title: { type: String, required: true }, // accessible name of the iframe
     poster: { type: String, default: '' },  // shown when there is no playable video
+    startAt: { type: Number, default: 0 },  // second to start from; read once per video
 });
+const emit = defineEmits(['time']); // (seconds, duration) while the video plays
 
 const placeholderMode = usePlaceholderMedia();
 const ageGate = useAgeGate(); // the player loads once the age notice is accepted
@@ -40,12 +43,22 @@ const canPlay = computed(() => Boolean(embedUrl.value) && !ageGate.required.valu
 
 // With an ad blocker Bunny's player cannot show its ad: VideoIntro shows it before the player.
 const intro = ref('off'); // off | on | done
-// The visitor already pressed play to see the ad.
+// Not `startAt` itself: the address must not change, and load the player again, while it plays.
+const start = ref(props.startAt);
+const restarted = ref(false);
+// The visitor already pressed play to see the ad, or asked to start again. Not with `autoplay` in
+// the address: Bunny's player ignores it together with `preload=false`.
+const playWhenReady = computed(() => intro.value === 'done' || restarted.value);
+let ordered = false; // to play, once per load of the player
 const frameUrl = computed(() => {
-    if (intro.value !== 'done') return embedUrl.value;
     const url = new URL(embedUrl.value);
-    url.searchParams.set('autoplay', 'true');
+    if (start.value > 0) url.searchParams.set('t', String(Math.floor(start.value)));
     return url.toString();
+});
+watch(() => props.src, () => {
+    start.value = props.startAt;
+    restarted.value = false;
+    moving = false;
 });
 
 onMounted(() => {
@@ -55,24 +68,43 @@ onMounted(() => {
     }, { immediate: true });
 });
 
-// For the statistics: the first time each video plays. Bunny's player tells it with the
-// messages of player.js (https://docs.bunny.net/stream/playback-api).
+// For the statistics, the first time each video plays; and its position, to go on from it another
+// day. Bunny's player tells both with the messages of player.js (https://docs.bunny.net/stream/playback-api).
 const frame = ref(null);
 const visitEvent = useVisitEvent();
 let played = '';
+let moving = false; // the player has told a position of this video
 
-function askPlayer(value) {
+function callPlayer(method, data) {
     frame.value?.contentWindow?.postMessage(
-        JSON.stringify({ context: 'player.js', version: '0.0.11', method: 'addEventListener', value, listener: `visit-${value}` }),
+        JSON.stringify({ context: 'player.js', version: '0.0.11', method, ...data }),
         new URL(embedUrl.value).origin,
     );
 }
 
+const askPlayer = (value) => callPlayer('addEventListener', { value, listener: `visit-${value}` });
+
 // Asking twice does no harm: the player knows each listener by its name.
 function listenToPlayer() {
+    ordered = false;
     askPlayer('ready');
     askPlayer('play');
+    askPlayer('timeupdate');
 }
+
+/** Plays the video from the beginning. */
+function restart() {
+    if (moving) {
+        callPlayer('setCurrentTime', { value: 0 });
+        callPlayer('play');
+        return;
+    }
+    // Before it plays, the player would still jump to `t`: load it without it.
+    restarted.value = true;
+    start.value = 0;
+}
+
+defineExpose({ restart });
 
 function onMessage({ source, data }) {
     if (!frame.value || source !== frame.value.contentWindow || typeof data !== 'string') return;
@@ -83,7 +115,20 @@ function onMessage({ source, data }) {
         return;
     }
     if (message?.context !== 'player.js') return;
-    if (message.event === 'ready') askPlayer('play');
+    if (message.event === 'ready') {
+        askPlayer('play');
+        askPlayer('timeupdate');
+        if (playWhenReady.value && !ordered) {
+            ordered = true;
+            callPlayer('play');
+        }
+    }
+    if (message.event === 'timeupdate') {
+        const { seconds, duration } = message.value ?? {};
+        if (!Number.isFinite(seconds) || !Number.isFinite(duration)) return;
+        moving = true; // from here on `restart` can move it
+        emit('time', seconds, duration);
+    }
     if (message.event === 'play' && played !== props.src) {
         played = props.src;
         visitEvent('play');

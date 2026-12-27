@@ -79,16 +79,17 @@ const { data: getCategories } = await useFetch(api + '/categories/getHotCategori
 const { data: getJavs } = await useFetch(api + '/javs/getlatest?limit=' + LATEST_TOTAL + '&order=id');
 const { data: getIdols } = await useFetch(api + '/idols/getrandombylimit?limit=' + 8);
 
-// Optional: if it fails, the page simply goes without this section.
-const historyIds = useHistory().recent();
-const { data: getHistory } = await useFetch(api + '/javs/historyJav', {
+// Videos started and not finished. Optional: if it fails, the page simply goes without this section.
+const unfinishedIds = useWatchProgress().unfinished().slice(0, CONTINUE_TOTAL);
+const { data: getUnfinished } = await useFetch(api + '/javs/historyJav', {
   method: 'POST',
-  body: { history: historyIds, page: 1 },
-  immediate: historyIds.length > 0,
+  body: { history: unfinishedIds, page: 1 },
+  immediate: unfinishedIds.length > 0,
 });
-const continueWatching = getHistory.value?.Response?.Javs?.slice(0, CONTINUE_TOTAL) ?? [];
+const continueWatching = getUnfinished.value?.Response?.Javs ?? [];
 
 // By what was watched on this device; without history there is nothing to go by.
+const historyIds = useHistory().recent();
 const { data: getRecommended } = await useFetch(api + '/javs/getrecommended', {
   method: 'POST',
   body: { history: historyIds, limit: RECOMMENDED_TOTAL },

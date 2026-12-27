@@ -1,6 +1,21 @@
 <template>
     <div class="page watch-page">
-        <BunnyPlayer class="player" :src="javData.video" :title="'Video player: ' + javData.code" :poster="posterSrc" />
+        <BunnyPlayer
+            ref="player"
+            class="player"
+            :src="javData.video"
+            :title="'Video player: ' + javData.code"
+            :poster="posterSrc"
+            :start-at="resumeAt"
+            @time="trackProgress"
+        />
+        <div v-if="resumeAt && !restarted && javData.video" class="watch-page__resume">
+            <span>Resumes at {{ clockTime(resumeAt) }}</span>
+            <UiButton size="sm" variant="ghost" @click="restart">
+                <template #icon="{ size }"><RotateCcw :size="size" /></template>
+                Start from the beginning
+            </UiButton>
+        </div>
 
         <CardJavFull v-bind:data="javData" />
 
@@ -12,6 +27,8 @@
 </template>
 
 <script setup>
+import { RotateCcw } from '@lucide/vue';
+
 const route = useRoute();
 let code = route.params.code;
 
@@ -57,6 +74,17 @@ usePageSeo({
 useHistory().add(javData.id);
 useViewCount(javData.id);
 
+// Where it was left the last time, whatever is watched from now on.
+const resumeAt = useWatchProgress().resumeAt(javData.id);
+const trackProgress = useProgressTracker(javData.id);
+const player = ref(null);
+const restarted = ref(false);
+
+function restart() {
+    restarted.value = true;
+    player.value.restart();
+}
+
 </script>
 
 <style scoped lang="scss">
@@ -70,6 +98,17 @@ useViewCount(javData.id);
         margin: calc(var(--space-6) * -1) calc(var(--content-padding) * -1) 0;
         border-radius: 0;
     }
+}
+
+.watch-page__resume {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-top: var(--space-3);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
 }
 
 .watch-page__more {

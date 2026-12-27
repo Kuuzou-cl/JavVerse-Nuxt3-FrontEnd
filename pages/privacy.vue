@@ -1,15 +1,20 @@
 <template>
-    <LegalPage title="Privacy policy" updated="December 23, 2026">
+    <LegalPage title="Privacy policy" updated="December 27, 2026">
         <p>JavVerse has no user accounts and does not ask for your name or email to watch videos. This is the data involved.</p>
 
         <h2>Data in your browser</h2>
-        <p>We set two cookies:</p>
+        <p>We set three cookies:</p>
         <ul>
             <li><strong>adult</strong>: remembers that you said you are an adult. It lasts one year.</li>
             <li>
-                <strong>history</strong>: the last 100 videos you opened, for the <NuxtLink to="/history/1">history</NuxtLink> and “Continue
-                watching”. It is kept in your browser, which sends it to our server with each page so that it can show those lists; we
+                <strong>history</strong>: the last 100 videos you opened, for the <NuxtLink to="/history/1">history</NuxtLink> and the
+                recommendations. It is kept in your browser, which sends it to our server with each page so that it can show those lists; we
                 do not store it. It lasts one year from the last video you open.
+            </li>
+            <li>
+                <strong>progress</strong>: how far you watched each of the last 100 videos you played, to go on from there, for “Continue
+                watching” and for the bar on the covers. It is kept and sent like the history, and we do not store it either. It lasts one
+                year from the last video you play.
             </li>
         </ul>
         <p>

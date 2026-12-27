@@ -114,6 +114,7 @@ Medidas sobre los colores reales:
 
 - **`MediaThumb`**: portada de vídeo, siempre entera (o retrato 3:4 recortado con `ratio="portrait"`), con carga diferida.
   - Si la imagen falla, también antes de la hidratación, la sustituye por un placeholder sintético.
+  - `progress` (0 a 1) dibuja abajo la barra de lo ya visto. `CardScene` y `CardJav` la muestran siempre, con el porcentaje en texto para lectores de pantalla.
 - **`PreviewClip`**: clip mudo sobre la portada de `CardScene` mientras el ratón está encima, si el vídeo tiene `preview`. `CardJav`, la del carrusel destacado, muestra solo la portada.
   - `composables/useHoverPreview.ts` decide cuándo: tras 300 ms, solo con ratón, y nunca con movimiento reducido, ahorro de datos o el aviso de edad pendiente. Antes no se descarga nada.
 - **`CardScene`**: tarjeta de vídeo de los listados, con la imagen `poster`.
@@ -126,6 +127,8 @@ Medidas sobre los colores reales:
   - Acepta en la columna `video` el enlace `/play/{library}/{video}` o el `/embed/…` (de `player.mediadelivery.net` o `iframe.mediadelivery.net`); `utils/bunnyEmbed.ts` lo convierte en la URL de embed.
   - Si el valor no es un enlace de Bunny válido, muestra el póster con "This video is not available right now."
   - Con un bloqueador de anuncios, el reproductor de Bunny no puede mostrar el suyo: `VideoIntro` lo muestra antes y, al terminar, saltarlo o fallar, carga el reproductor.
+  - `startAt` es el segundo en que empieza y `restart()` vuelve al principio. Emite `time` (segundos, duración) mientras reproduce.
+  - La página guarda esa posición con `useProgressTracker` en la cookie `progress` (un año, últimos 100 vídeos), que se lee con `useWatchProgress`. No cuenta lo visto por debajo de 30 s, ni los vídeos de menos de 2 min (podrían ser el anuncio); desde el 95 % el vídeo está terminado.
 - **`CardJavFull`**: panel de detalles de la página de vídeo (código, título, fecha, categorías e idols).
 - **`VideoGrid`**: rejilla de `CardScene`, o `UiEmptyState` si no hay elementos.
   - Usa `headingLevel` 2 (por defecto) cuando va justo bajo el `h1`, y 3 dentro de una sección con `h2`.

@@ -7,11 +7,13 @@
                 :label="data.code"
                 :eager="eager"
                 :preview="clip.src.value"
+                :progress="watched"
             >
                 <span class="video-card__code">{{ data.code }}</span>
             </MediaThumb>
             <component :is="`h${headingLevel}`" class="video-card__title">
                 <span v-if="data.title" class="visually-hidden">{{ data.code }}: </span>{{ data.title || data.code }}
+                <span v-if="watched" class="visually-hidden">({{ Math.round(watched * 100) }}% watched)</span>
             </component>
         </NuxtLink>
         <p v-if="idolName" class="video-card__meta">{{ idolName }}</p>
@@ -27,6 +29,8 @@ const props = defineProps({
 });
 
 const clip = useHoverPreview(() => props.data.preview);
+const { part } = useWatchProgress();
+const watched = computed(() => part(props.data.id));
 const idolName = computed(() => props.data.idols?.[0]?.name ?? '');
 </script>
 

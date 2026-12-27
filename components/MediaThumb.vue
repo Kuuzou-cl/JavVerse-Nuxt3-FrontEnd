@@ -11,6 +11,7 @@
             @error="failed = true"
         >
         <PreviewClip v-if="preview" :key="preview" :src="preview" />
+        <span v-if="progress > 0" class="media-thumb__progress" :style="{ '--progress': progress }" />
         <div v-if="$slots.default" class="media-thumb__overlay">
             <slot />
         </div>
@@ -27,6 +28,7 @@ const props = defineProps({
     label: { type: String, default: '' },      // text drawn on the fallback image
     eager: { type: Boolean, default: false },
     preview: { type: String, default: '' },    // clip to play over the image now (useHoverPreview)
+    progress: { type: Number, default: 0 },    // part already watched, 0 to 1: bar at the bottom
 });
 
 const placeholderMode = usePlaceholderMedia();
@@ -71,6 +73,22 @@ const imageSrc = computed(() => {
 
 .media-thumb--portrait .media-thumb__img {
     object-fit: cover;
+}
+
+.media-thumb__progress {
+    position: absolute;
+    inset: auto 0 0;
+    height: 4px;
+    background: var(--color-overlay);
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--color-primary);
+        transform: scaleX(var(--progress));
+        transform-origin: left;
+    }
 }
 
 .media-thumb__overlay {

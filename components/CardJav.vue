@@ -2,13 +2,14 @@
     <article class="feature-card">
         <div class="feature-card__inner">
             <NuxtLink :to="javPath(data.code)" class="feature-card__media" tabindex="-1" aria-hidden="true">
-                <MediaThumb :src="data.poster" alt="" :label="data.code" :eager="eager" />
+                <MediaThumb :src="data.poster" alt="" :label="data.code" :eager="eager" :progress="watched" />
             </NuxtLink>
             <div class="feature-card__body">
                 <span class="feature-card__code">{{ data.code }}</span>
                 <h3 class="feature-card__title">
                     <NuxtLink :to="javPath(data.code)" class="feature-card__title-link">
                         <span v-if="data.title" class="visually-hidden">{{ data.code }}: </span>{{ data.title || data.code }}
+                        <span v-if="watched" class="visually-hidden">({{ Math.round(watched * 100) }}% watched)</span>
                     </NuxtLink>
                 </h3>
                 <ul v-if="data.categories?.length" class="chip-list" aria-label="Categories">
@@ -29,10 +30,13 @@
 import { UserRound } from '@lucide/vue';
 
 // Featured video (home page): cover, code, title, up to four categories and an idol.
-defineProps({
+const props = defineProps({
     data: { type: Object, required: true },
     eager: { type: Boolean, default: false },
 });
+
+const { part } = useWatchProgress();
+const watched = computed(() => part(props.data.id));
 </script>
 
 <style scoped lang="scss">
