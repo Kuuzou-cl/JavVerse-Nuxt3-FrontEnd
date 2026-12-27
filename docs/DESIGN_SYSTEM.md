@@ -115,8 +115,8 @@ Medidas sobre los colores reales:
 - **`MediaThumb`**: portada de vídeo, siempre entera (o retrato 3:4 recortado con `ratio="portrait"`), con carga diferida.
   - Si la imagen falla, también antes de la hidratación, la sustituye por un placeholder sintético.
   - `progress` (0 a 1) dibuja abajo la barra de lo ya visto. `CardScene` y `CardJav` la muestran siempre, con el porcentaje en texto para lectores de pantalla.
-- **`PreviewClip`**: clip mudo sobre la portada de `CardScene` mientras el ratón está encima, si el vídeo tiene `preview`. `CardJav`, la del carrusel destacado, muestra solo la portada.
-  - `composables/useHoverPreview.ts` decide cuándo: tras 300 ms, solo con ratón, y nunca con movimiento reducido, ahorro de datos o el aviso de edad pendiente. Antes no se descarga nada.
+- **`PreviewClip`**: clip mudo sobre la portada de `CardScene` mientras el ratón está encima o se mantiene el dedo sobre la tarjeta, si el vídeo tiene `preview`. `CardJav`, la del carrusel destacado, muestra solo la portada.
+  - `composables/useClipPreview.ts` decide cuándo: tras 300 ms con el ratón o 400 ms con el dedo quieto, y nunca con movimiento reducido, ahorro de datos o el aviso de edad pendiente. Antes no se descarga nada. Al soltar el dedo no se abre el vídeo, y en esas tarjetas la pulsación larga no abre el menú del enlace.
 - **`CardScene`**: tarjeta de vídeo de los listados, con la imagen `poster`.
   - Un único enlace, con el código en un badge y el título limitado a 2 líneas.
   - El nivel del título se fija con `headingLevel`.

@@ -1,5 +1,5 @@
 <template>
-    <article class="video-card" v-on="clip.handlers">
+    <article class="video-card" :class="{ 'has-preview': data.preview }" v-on="clip.handlers">
         <NuxtLink :to="javPath(data.code)" class="video-card__link">
             <MediaThumb
                 :src="data.poster"
@@ -29,7 +29,7 @@ const props = defineProps({
     headingLevel: { type: Number, default: 3 }, // keeps the page outline without skipped levels
 });
 
-const clip = useHoverPreview(() => props.data.preview);
+const clip = useClipPreview(() => props.data.preview);
 const { part } = useWatchProgress();
 const watched = computed(() => part(props.data.id));
 const idolName = computed(() => props.data.idols?.[0]?.name ?? '');
@@ -65,6 +65,17 @@ const idolName = computed(() => props.data.idols?.[0]?.name ?? '');
 
     &:hover :deep(.media-thumb) {
         transform: translateY(-2px);
+    }
+}
+
+// Holding a finger on the card plays its clip: without the menu of iPhones for links, which cannot
+// be stopped from the script, nor selecting the title.
+@media (pointer: coarse) {
+    .has-preview .video-card__link,
+    .has-preview .video-card__link :deep(img) {
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-user-drag: none;
     }
 }
 
