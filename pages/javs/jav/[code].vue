@@ -61,14 +61,19 @@ const posterSrc = usePlaceholderMedia()
     : javData.poster || '';
 
 const idolNames = (javData.idols ?? []).map((idol) => idol.name).filter((name) => name !== 'Unknown/Amateur');
-usePageSeo({
-    title: [javData.code, javData.title].filter(Boolean).join(' '),
-    description: [
-        `Watch ${javData.code} free on JavVerse${idolNames.length ? `, with ${idolNames.slice(0, 5).join(', ')}` : ''}.`,
-        javData.title,
-        javData.categories?.length && `Categories: ${javData.categories.slice(0, 5).map((category) => category.name).join(', ')}.`,
-    ].filter(Boolean).join(' '),
-    path: javPath(javData.code),
+const title = [javData.code, javData.title].filter(Boolean).join(' ');
+const description = [
+    `Watch ${javData.code} free on JavVerse${idolNames.length ? `, with ${idolNames.slice(0, 5).join(', ')}` : ''}.`,
+    javData.title,
+    javData.categories?.length && `Categories: ${javData.categories.slice(0, 5).map((category) => category.name).join(', ')}.`,
+].filter(Boolean).join(' ');
+usePageSeo({ title, description, path: javPath(javData.code) });
+useVideoSchema({
+    name: title,
+    description,
+    thumbnail: javData.poster,
+    published: javData.release_date,
+    video: javData.video,
 });
 
 useHistory().add(javData.id);
