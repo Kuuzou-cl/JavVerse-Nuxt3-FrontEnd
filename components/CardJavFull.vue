@@ -6,6 +6,7 @@
           <p v-if="data.title" class="jav-details__code">{{ data.code }}</p>
           <h1 id="jav-title" class="jav-details__title">{{ data.title || data.code }}</h1>
         </div>
+        <FavoriteButton :id="data.id" text />
       </div>
 
       <dl class="jav-details__facts">

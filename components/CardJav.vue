@@ -1,9 +1,12 @@
 <template>
     <article class="feature-card">
         <div class="feature-card__inner">
-            <NuxtLink :to="javPath(data.code)" class="feature-card__media" tabindex="-1" aria-hidden="true">
-                <MediaThumb :src="data.poster" alt="" :label="data.code" :eager="eager" :progress="watched" />
-            </NuxtLink>
+            <div class="feature-card__media">
+                <NuxtLink :to="javPath(data.code)" class="feature-card__cover" tabindex="-1" aria-hidden="true">
+                    <MediaThumb :src="data.poster" alt="" :label="data.code" :eager="eager" :progress="watched" />
+                </NuxtLink>
+                <FavoriteButton class="feature-card__favorite" :id="data.id" :code="data.code" />
+            </div>
             <div class="feature-card__body">
                 <span class="feature-card__code">{{ data.code }}</span>
                 <h3 class="feature-card__title">
@@ -63,6 +66,21 @@ const watched = computed(() => part(props.data.id));
     :deep(.media-thumb) {
         border-radius: 0;
     }
+}
+
+.feature-card__media {
+    position: relative;
+}
+
+.feature-card__cover {
+    display: block;
+    height: 100%;
+}
+
+.feature-card__favorite {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
 }
 
 @container (min-width: 560px) {

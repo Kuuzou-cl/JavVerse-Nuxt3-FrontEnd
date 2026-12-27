@@ -16,6 +16,7 @@
                 <span v-if="watched" class="visually-hidden">({{ Math.round(watched * 100) }}% watched)</span>
             </component>
         </NuxtLink>
+        <FavoriteButton class="video-card__favorite" :id="data.id" :code="data.code" />
         <p v-if="idolName" class="video-card__meta">{{ idolName }}</p>
     </article>
 </template>
@@ -36,6 +37,7 @@ const idolName = computed(() => props.data.idols?.[0]?.name ?? '');
 
 <style scoped lang="scss">
 .video-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
@@ -64,6 +66,12 @@ const idolName = computed(() => props.data.idols?.[0]?.name ?? '');
     &:hover :deep(.media-thumb) {
         transform: translateY(-2px);
     }
+}
+
+.video-card__favorite {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
 }
 
 .video-card__code {

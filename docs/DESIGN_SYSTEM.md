@@ -121,6 +121,9 @@ Medidas sobre los colores reales:
   - Un único enlace, con el código en un badge y el título limitado a 2 líneas.
   - El nivel del título se fija con `headingLevel`.
 - **`CardJav`**: tarjeta destacada de la home (carrusel), con hasta 4 categorías. Pasa a horizontal con una *container query* (≥ 560 px de ancho propio).
+- **`FavoriteButton`**: añade o quita un vídeo de favoritos. Es un icono sobre la portada en `CardScene` y `CardJav`, y un botón con texto (`text`) en `CardJavFull`.
+  - El dibujo está solo en `FavoriteIcon`: un corazón en Jav4Free y una estrella en JavVerse.
+  - La lista va en la cookie `favorites` (hasta 300 vídeos), que se usa con `useFavorites`. El servidor la renueva en cada visita, igual que `history` y `progress` (`plugins/keepCookies.client.ts`), porque Safari borra a los 7 días las que escribe el navegador.
 - **`CardIdol`**: retrato 3:4 con las iniciales como placeholder.
 - **`BunnyPlayer`**: reproductor de la página de vídeo.
   - Incrusta el reproductor de Bunny Stream en un iframe 16:9. Los controles, la calidad, los subtítulos y los anuncios se configuran en la librería de Bunny, no en el frontend.

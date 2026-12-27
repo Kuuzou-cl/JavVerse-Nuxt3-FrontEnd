@@ -68,6 +68,7 @@
 
 <script setup>
 import { ClockArrowLeft, Film, Flame, Menu, Search, Tags, UserRound, X } from '@lucide/vue';
+import FavoriteIcon from './FavoriteIcon.vue';
 
 const route = useRoute();
 const links = [
@@ -76,6 +77,7 @@ const links = [
     { label: 'Categories', to: '/categories', match: '/categories', icon: Tags },
     { label: 'AV Idol', to: '/av-idol/1', match: '/av-idol', icon: UserRound },
     { label: 'History', to: '/history/1', match: '/history', icon: ClockArrowLeft },
+    { label: 'Favorites', to: '/favorites/1', match: '/favorites', icon: FavoriteIcon },
 ];
 
 const isActive = (link) => route.path.startsWith(link.match);
