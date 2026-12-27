@@ -57,6 +57,12 @@ const show = (sort, idol) => navigateTo(categoryPath(name, 1, listQuery(sort, id
 
 const getJavs = await useListFetch('/categories/getJavsByCategories', () => ({ page, name, sort: sort.value, idol: idol.value }));
 
+// Renamed since: to its address of now.
+const currentName = getJavs.value.Category;
+if (currentName && currentName !== name) {
+    await navigateTo(categoryPath(currentName, page, listQuery(sort.value, idol.value)), { redirectCode: 301, replace: true });
+}
+
 const idolOptions = computed(() => [
     { value: '', label: 'All idols' },
     ...getJavs.value.Idols.map(({ name, quantity }) => ({ value: name, label: `${name} (${quantity})` })),

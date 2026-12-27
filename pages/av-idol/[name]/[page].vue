@@ -62,6 +62,11 @@ if (getIdol.value.Response == null || !getIdol.value.Response.Idol?.name) {
 
 const javsbyidol = getIdol.value.Response;
 
+// Renamed since: to her address of now.
+if (javsbyidol.Idol.name !== name) {
+    await navigateTo(idolPath(javsbyidol.Idol.name, page), { redirectCode: 301, replace: true });
+}
+
 const initials = (javsbyidol.Idol.name || '').split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
 
 usePageSeo({
