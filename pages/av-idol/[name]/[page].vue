@@ -55,24 +55,36 @@ if (error.value) {
     throw loadFailedError();
 }
 
-// An unknown idol comes back as `Idol: []` (no name).
-if (getIdol.value.Response == null || !getIdol.value.Response.Idol?.name) {
+let javsbyidol = getIdol.value.Response;
+
+// An unknown idol comes back as `Idol: []` (no name). She may be there as "Surname Given".
+const swapped = swappedName(name);
+if (!javsbyidol?.Idol?.name && swapped) {
+    const found = await $fetch(api + '/idols/getjavbyidol', { query: { page, name: swapped } }).catch(() => {
+        throw loadFailedError();
+    });
+    javsbyidol = found.Response;
+}
+
+if (!javsbyidol?.Idol?.name) {
     throw deadEndError();
 }
 
-const javsbyidol = getIdol.value.Response;
-
-// Renamed since: to her address of now.
+// Renamed since, or asked for as "Given Surname": to her address of now.
 if (javsbyidol.Idol.name !== name) {
     await navigateTo(idolPath(javsbyidol.Idol.name, page), { redirectCode: 301, replace: true });
 }
 
 const initials = (javsbyidol.Idol.name || '').split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
 
+// Many people search for her as "Given Surname".
+const westernName = swappedName(javsbyidol.Idol.name);
+const bothNames = javsbyidol.Idol.name + (westernName && ` (${westernName})`);
+
 usePageSeo({
-    title: `${javsbyidol.Idol.name} JAV videos`,
+    title: `${bothNames} JAV videos`,
     description: [
-        `Watch ${videoCount(javsbyidol.total)} of ${javsbyidol.Idol.name} free on JavVerse.`,
+        `Watch ${videoCount(javsbyidol.total)} of ${bothNames} free on JavVerse.`,
         javsbyidol.Categories.length && `Categories: ${javsbyidol.Categories.slice(0, 5).map((category) => category.name).join(', ')}.`,
     ].filter(Boolean).join(' '),
     path: idolPath(javsbyidol.Idol.name, page),
