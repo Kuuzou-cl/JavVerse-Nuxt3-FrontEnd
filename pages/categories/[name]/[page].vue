@@ -16,6 +16,10 @@
             <UiSelect v-if="idolOptions.length > 2 || idol" :model-value="idol" label="Filter by idol" :options="idolOptions" @update:model-value="(value) => show(sort, value)">
                 <template #icon="{ size }"><UserRound :size="size" /></template>
             </UiSelect>
+            <UiButton :to="javsPath(undefined, 1, { category: [name], idol })" size="sm">
+                <template #icon="{ size }"><SlidersHorizontal :size="size" /></template>
+                More filters
+            </UiButton>
         </div>
 
         <VideoGrid :items="getJavs.Javs" empty-title="No videos in this category yet">
@@ -29,7 +33,7 @@
 </template>
 
 <script setup>
-import { ArrowUpDown, Tags, UserRound } from '@lucide/vue';
+import { ArrowUpDown, SlidersHorizontal, Tags, UserRound } from '@lucide/vue';
 
 const route = useRoute();
 let page = route.params.page;

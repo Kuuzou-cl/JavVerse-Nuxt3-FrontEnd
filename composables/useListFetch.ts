@@ -4,7 +4,7 @@ import type { MaybeRefOrGetter } from 'vue';
  * Loads a list that changes with the page's query (order, filters) without leaving the page.
  * The previous list stays on screen until the new one arrives. Errors show the error page.
  */
-export async function useListFetch(endpoint: string, query: MaybeRefOrGetter<Record<string, string | number>>) {
+export async function useListFetch(endpoint: string, query: MaybeRefOrGetter<Record<string, string | number | string[]>>) {
     const list = shallowRef<any>(null);
     const loading = useLoadingIndicator();
     const request = useFetch<{ Response: any }>(useRuntimeConfig().public.apiBase + endpoint, {

@@ -167,6 +167,7 @@ El orden y los filtros van en la query (`/javs?sort=release`, `/categories/Drama
 
 - las rutas se construyen con las funciones de `utils/routes.ts`, que codifican los nombres;
 - los valores de la query se leen con `queryOption` y `queryText` (`utils/listQuery.ts`), que admiten cualquier cosa;
+- `/javs` combina filtros en la query: `category` (hasta 5, repetido), `idol` y `year`. La API devuelve con la lista las opciones que quedan y cuántos vídeos deja cada una. Con filtros la página no se indexa.
 - `useListFetch(endpoint, () => query)` carga la lista, la vuelve a pedir cuando cambia la query y mantiene la anterior en pantalla mientras tanto.
 
 ### Buscadores
