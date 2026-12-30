@@ -1,18 +1,15 @@
 <template>
-    <div ref="gate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-title" aria-describedby="age-gate-text" tabindex="-1">
+    <div ref="gate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-title" aria-describedby="age-gate-text" :lang="language" tabindex="-1">
         <div class="age-gate__box">
             <AppLogo />
-            <h2 id="age-gate-title" class="age-gate__title">Are you 18 or older?</h2>
-            <p id="age-gate-text" class="age-gate__text">
-                This site has sexually explicit videos and images. To enter you must be at least 18 years old,
-                or the age of majority where you live if it is higher.
-            </p>
+            <h2 id="age-gate-title" class="age-gate__title">{{ notice.title }}</h2>
+            <p id="age-gate-text" class="age-gate__text">{{ notice.text }}</p>
             <div class="age-gate__actions">
-                <UiButton variant="primary" size="lg" block @click="$emit('confirm')">I am 18 or older: enter</UiButton>
-                <UiButton href="https://www.google.com/" size="lg" block rel="nofollow" @click="$emit('leave')">Leave</UiButton>
+                <UiButton variant="primary" size="lg" block @click="$emit('confirm')">{{ notice.enter }}</UiButton>
+                <UiButton href="https://www.google.com/" size="lg" block rel="nofollow" @click="$emit('leave')">{{ notice.leave }}</UiButton>
             </div>
             <p class="age-gate__legal">
-                By entering you accept the <NuxtLink to="/terms">terms</NuxtLink> and the <NuxtLink to="/privacy">privacy policy</NuxtLink>.
+                {{ notice.legal }}<NuxtLink to="/terms">{{ notice.terms }}</NuxtLink>{{ notice.and }}<NuxtLink to="/privacy">{{ notice.privacy }}</NuxtLink>{{ notice.end }}
             </p>
         </div>
     </div>
@@ -21,6 +18,13 @@
 <script setup>
 // Covers the whole page, opaque, until the visitor confirms. The layout makes the rest inert.
 defineEmits(['confirm', 'leave']);
+
+// Decided by the server and sent to the browser with the page; by the browser if the notice first
+// appears there, coming from a page without it.
+const language = useState('age-notice-language', () => noticeLanguage(
+    import.meta.server ? useRequestHeader('accept-language') : navigator.language,
+));
+const notice = computed(() => ageNotice[language.value]);
 
 const gate = ref(null);
 onMounted(() => gate.value?.focus());
