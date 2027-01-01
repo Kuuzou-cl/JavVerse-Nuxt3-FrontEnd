@@ -19,6 +19,9 @@
 
         <CardJavFull v-bind:data="javData" />
 
+        <AdSlot v-if="isMobile && AD_ZONES.videoMobile" :zone="AD_ZONES.videoMobile" :width="300" :height="50" />
+        <AdSlot v-if="isDesktop && AD_ZONES.videoDesktop" :zone="AD_ZONES.videoDesktop" :width="728" :height="90" />
+
         <section v-if="relatedJavs.length" class="page-section watch-page__more" aria-labelledby="more-videos">
             <UiSectionHeader id="more-videos" title="Related videos" :to="javsPath()" link-label="View all" />
             <VideoGrid :items="relatedJavs" :eager-count="0" :heading-level="3" />
@@ -30,6 +33,7 @@
 import { RotateCcw } from '@lucide/vue';
 
 const route = useRoute();
+const { isDesktop, isMobile } = useDevice();
 let code = route.params.code;
 
 const runtimeConfig = useRuntimeConfig();
