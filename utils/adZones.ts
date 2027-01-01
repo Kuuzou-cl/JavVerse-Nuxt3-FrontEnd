@@ -5,7 +5,7 @@ export const AD_ZONES = {
     homeTopDesktop: '6151708', // 728x90
     homeBottomMobile: '6151700', // 300x50
     homeBottomDesktop: '6151704', // 900x250
-    videoMobile: '', // 300x50, over the related videos
+    videoMobile: '6158120', // 300x50, over the related videos
     videoDesktop: '6158004', // 728x90, over the related videos
 };
 
